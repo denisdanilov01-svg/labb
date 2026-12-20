@@ -1,0 +1,67 @@
+БИЛЕТ № 30 — РЕШЕНИЯ
+====================
+
+1. ТЕОРИЯ (20 б)
+  Виртуальное окружение изолирует зависимости проекта от системы.
+  Создание: python -m venv .venv; активация: .venv\Scripts\activate (Windows).
+  Установка: pip install requests; сохранить список: pip freeze > requirements.txt.
+  Восстановить: pip install -r requirements.txt.
+
+  Пример:
+  # в терминале
+  python -m venv .venv
+  .venv\Scripts\activate
+  pip install -r requirements.txt
+
+2. АНАЛИЗ КОДА (20 б)
+  lines = ["pandas==2.1", "", "# test", "numpy==1.2"]
+  "" → пропуск (not line)
+  "# test" → пропуск (startswith #)
+  "pandas==2.1" → "pandas"
+  "numpy==1.2" → "numpy"
+  sorted(["pandas", "numpy"]) → ['numpy', 'pandas']
+
+  Вывод:
+  ['numpy', 'pandas']
+
+3. КОНТРОЛЬ ОСТАТКОВ (25 б)
+  Ввод:  -8 3 -17 5
+  Вывод: -2 3
+  (старт 20: 12, 15, -2, 3; минимум -2, первое отрицание на 3-й день)
+
+  Код:
+  a = list(map(int, input().split()))
+  s = 20
+  stocks = []
+  for x in a:
+      s += x
+      stocks.append(s)
+  neg = next((i + 1 for i, x in enumerate(stocks) if x < 0), 0)
+  print(min(stocks), neg)
+
+4. ВОЗВРАТЫ (35 б)
+  Функция: сумма возвратов в % от суммы продаж. Сортировка по возрастанию.
+  Отбор: возвратов не было.
+
+  Код:
+  data = {"К1": [100, 200, -30], "К2": [50, -20, 50],
+          "К3": [150, 100, 50]}
+
+  def calculate(values):
+      sales = sum(x for x in values if x > 0)
+      ret = sum(-x for x in values if x < 0)
+      return 100 * ret / sales
+
+  rows = [(n, calculate(v)) for n, v in data.items()]
+  rows.sort(key=lambda r: (r[1], r[0]))
+  for n, res in rows:
+      print(f"{n} {res:.2f}")
+
+  sel = sorted(n for n, v in data.items() if not any(x < 0 for x in v))
+  print("Отбор:", " ".join(sel) if sel else "НЕТ")
+
+  Вывод:
+  К3 0.00
+  К1 10.00
+  К2 20.00
+  Отбор: К3

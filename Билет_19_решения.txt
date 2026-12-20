@@ -1,0 +1,62 @@
+БИЛЕТ № 19 — РЕШЕНИЯ
+====================
+
+1. ТЕОРИЯ (20 б)
+  sorted(seq) возвращает НОВЫЙ отсортированный список. list.sort() сортирует
+  список НА МЕСТЕ и возвращает None. key — функция, по чьему результату
+  сортируем; reverse=True — по убыванию. Устойчивость: при равных ключах
+  сохраняется исходный порядок элементов.
+
+  Пример:
+  a = ["bb", "a", "cc"]
+  print(sorted(a, key=len))   # ['a', 'bb', 'cc']
+  a.sort(reverse=True)
+  print(a)                    # ['cc', 'bb', 'a']
+
+2. АНАЛИЗ КОДА (20 б)
+  a = ["tea", "kiwi", "fig", "plum"]
+  b = sorted(a, key=len, reverse=True) → ["kiwi","plum","tea","fig"]
+     (длины: 4,4,3,3; при равенстве сохраняется порядок)
+  r = a.sort() → сортирует a по алфавиту, r = None
+  a → ["fig", "kiwi", "plum", "tea"]
+
+  Вывод:
+  ['kiwi', 'plum', 'tea', 'fig']
+  ['fig', 'kiwi', 'plum', 'tea'] None
+
+3. РАСПРЕДЕЛЕНИЕ СМЕН (25 б)
+  Ввод:  5 2 4 8 6
+  Вывод: 15 10 5
+  (нечётные позиции 1,3,5: 5+4+6=15; чётные 2,4: 2+8=10; |15-10|=5)
+
+  Код:
+  a = list(map(int, input().split()))
+  odd = sum(a[i] for i in range(0, len(a), 2))
+  even = sum(a[i] for i in range(1, len(a), 2))
+  print(odd, even, abs(odd - even))
+
+4. РЕЙТИНГ ПРОЕКТОВ (35 б)
+  Функция: среднее после удаления одной min и одной max. Сортировка по
+  убыванию. Отбор: разброс (max-min) исходных оценок >= 4.
+
+  Код:
+  data = {"Атлас": [7, 8, 9, 10, 6], "Вектор": [8, 8, 8, 8, 8],
+          "Спектр": [5, 9, 9, 10, 8]}
+
+  def calculate(values):
+      t = sorted(values)[1:-1]
+      return sum(t) / len(t)
+
+  rows = [(n, calculate(v)) for n, v in data.items()]
+  rows.sort(key=lambda r: (-r[1], r[0]))
+  for n, res in rows:
+      print(f"{n} {res:.2f}")
+
+  sel = sorted(n for n, v in data.items() if max(v) - min(v) >= 4)
+  print("Отбор:", " ".join(sel) if sel else "НЕТ")
+
+  Вывод:
+  Спектр 8.67
+  Атлас 8.00
+  Вектор 8.00
+  Отбор: Атлас Спектр

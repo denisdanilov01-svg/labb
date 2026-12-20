@@ -1,0 +1,74 @@
+БИЛЕТ № 33 — РЕШЕНИЯ
+====================
+
+1. ТЕОРИЯ (20 б)
+  try — блок с риском; except — ловит исключение; else — если ошибки не
+  было; finally — выполняется всегда. Различать типы исключений полезно,
+  чтобы по-разному обработать неверный ввод (ValueError) и деление на ноль
+  (ZeroDivisionError), а не глотать всё одной инструкцией.
+
+  Пример:
+  try:
+      x = int(input())
+      print(10 / x)
+  except ValueError:
+      print("не число")
+  except ZeroDivisionError:
+      print("деление на ноль")
+
+2. АНАЛИЗ КОДА (20 б)
+  s = 0
+  "4" → 12//4=3 → s=3   print 3
+  "x" → ValueError → s-=1 → s=2  print 2
+  "0" → ZeroDivisionError → s+=1 → s=3  print 3
+  "2" → 12//2=6 → s=9   print 9
+
+  Вывод:
+  3
+  2
+  3
+  9
+
+3. СЕРИИ СОБЫТИЙ (25 б)
+  Ввод:  2 2 3 3 3 2 5 5
+  Вывод: 4 3
+  (группы: 2,2 | 3,3,3 | 2 | 5,5 → 4 группы; самая длинная 3)
+
+  Код:
+  a = list(map(int, input().split()))
+  groups = 1
+  best = cur = 1
+  for i in range(1, len(a)):
+      if a[i] == a[i - 1]:
+          cur += 1
+          best = max(best, cur)
+      else:
+          groups += 1
+          cur = 1
+  print(groups, best)
+
+4. ПРОДАЖИ ЗА НЕДЕЛЮ (35 б)
+  Функция: наибольшая сумма трёх подряд. Сортировка по убыванию.
+  Отбор: продажи строго снижались каждый день.
+
+  Код:
+  data = {"Юг": [2, 5, 3, 8, 1], "Север": [4, 4, 4, 4, 4],
+          "Запад": [7, 6, 4, 2, 1]}
+
+  def calculate(values):
+      return max(sum(values[i:i + 3]) for i in range(len(values) - 2))
+
+  rows = [(n, calculate(v)) for n, v in data.items()]
+  rows.sort(key=lambda r: (-r[1], r[0]))
+  for n, res in rows:
+      print(f"{n} {res:.2f}")
+
+  sel = sorted(n for n, v in data.items()
+               if all(v[i] < v[i - 1] for i in range(1, len(v))))
+  print("Отбор:", " ".join(sel) if sel else "НЕТ")
+
+  Вывод:
+  Запад 17.00
+  Юг 16.00
+  Север 12.00
+  Отбор: Запад

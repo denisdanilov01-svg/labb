@@ -1,0 +1,63 @@
+БИЛЕТ № 35 — РЕШЕНИЯ
+====================
+
+1. ТЕОРИЯ (20 б)
+  Наследование: дочерний класс получает атрибуты и методы родительского
+  (class Delivery(Order)). Переопределение метода — дочерний класс задаёт
+  свою версию с тем же именем. super() вызывает реализацию родителя.
+
+  Пример:
+  class Animal:
+      def sound(self):
+          return "звук"
+  class Dog(Animal):
+      def sound(self):
+          return super().sound() + " гав"
+  print(Dog().sound())   # звук гав
+
+2. АНАЛИЗ КОДА (20 б)
+  Order().cost(3) = 3*10 = 30
+  Delivery().cost(3) = super().cost(3) + 5 = 30 + 5 = 35
+  [obj.cost(3) for obj in orders] → [30, 35]
+
+  Вывод:
+  [30, 35]
+
+3. БЛИЖАЙШЕЕ ИЗМЕРЕНИЕ (25 б)
+  Ввод:  105 97 103 97
+  Вывод: 97 2
+  (расстояния: 5, 3, 3, 3 → ближайшие 97 и 103; меньшее 97, первый раз на 2)
+
+  Код:
+  a = list(map(int, input().split()))
+  best = min(a, key=lambda x: (abs(x - 100), x))
+  print(best, a.index(best) + 1)
+
+4. УЧЁТ РАБОЧЕГО ВРЕМЕНИ (35 б)
+  Функция: первые 8 ч по 300, сверх — по 450. Сортировка по убыванию.
+  Отбор: суммарно больше двух сверхурочных часов (часов сверх 8).
+
+  Код:
+  data = {"Иван": [8, 9, 7, 8], "Алсу": [10, 10, 6, 7],
+          "Максим": [8, 8, 8, 8]}
+
+  def day_pay(h):
+      return min(h, 8) * 300 + max(0, h - 8) * 450
+
+  def calculate(values):
+      return sum(day_pay(h) for h in values)
+
+  rows = [(n, calculate(v)) for n, v in data.items()]
+  rows.sort(key=lambda r: (-r[1], r[0]))
+  for n, res in rows:
+      print(f"{n} {res:.2f}")
+
+  sel = sorted(n for n, v in data.items()
+               if sum(max(0, h - 8) for h in v) > 2)
+  print("Отбор:", " ".join(sel) if sel else "НЕТ")
+
+  Вывод:
+  Алсу 10500.00
+  Иван 9750.00
+  Максим 9600.00
+  Отбор: Алсу

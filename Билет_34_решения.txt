@@ -1,0 +1,66 @@
+БИЛЕТ № 34 — РЕШЕНИЯ
+====================
+
+1. ТЕОРИЯ (20 б)
+  Класс — шаблон (чертёж), экземпляр — конкретный объект этого класса.
+  __init__ — конструктор, вызывается при создании и задаёт атрибуты.
+  self — ссылка на сам объект (через него обращаются к атрибутам и
+  методам). Атрибут — переменная объекта, метод — его функция.
+
+  Пример:
+  class Counter:
+      def __init__(self, v=0):
+          self.v = v
+      def inc(self):
+          self.v += 1
+  c = Counter(5)
+  c.inc()
+  print(c.v)   # 6
+
+2. АНАЛИЗ КОДА (20 б)
+  a = Meter(5)    # a.value = 5
+  b = a           # b — тот же объект
+  b.add(3)        # value += 3 → 8 у обоих
+  print(a.value, b.value) → 8 8
+
+  Вывод:
+  8 8
+
+3. СУММА ЗА ТРИ ДНЯ (25 б)
+  Ввод:  5 1 7 4 2 6
+  Вывод: 13 1
+  (тройки: 5+1+7=13, 1+7+4=12, 7+4+2=13, 4+2+6=12 → макс 13, первая с 1-го дня)
+
+  Код:
+  a = list(map(int, input().split()))
+  sums = [sum(a[i:i + 3]) for i in range(len(a) - 2)]
+  m = max(sums)
+  print(m, sums.index(m) + 1)
+
+4. КЛИЕНТСКИЕ ОЦЕНКИ (35 б)
+  Функция: высокие (4,5) минус низкие (1,2). Сортировка по убыванию.
+  Отбор: низких оценок больше, чем высоких.
+
+  Код:
+  data = {"О1": [5, 5, 3, 1, 4], "О2": [4, 3, 3, 2, 1],
+          "О3": [5, 4, 5, 4, 3]}
+
+  def calculate(values):
+      hi = sum(1 for x in values if x >= 4)
+      lo = sum(1 for x in values if x <= 2)
+      return hi - lo
+
+  rows = [(n, calculate(v)) for n, v in data.items()]
+  rows.sort(key=lambda r: (-r[1], r[0]))
+  for n, res in rows:
+      print(f"{n} {res:.2f}")
+
+  sel = sorted(n for n, v in data.items()
+               if sum(1 for x in v if x <= 2) > sum(1 for x in v if x >= 4))
+  print("Отбор:", " ".join(sel) if sel else "НЕТ")
+
+  Вывод:
+  О3 4.00
+  О1 2.00
+  О2 -1.00
+  Отбор: О2
